@@ -1,0 +1,77 @@
+# ==============================================================================
+# B2B Network Slice Service Level Specification (SLS) Profile
+# Standard Alignment: GSMA PRD NG.116 (Generic Slice Template - NEST V5.0)
+#                     3GPP TS 28.541 V16.8.0 (5G Network Resource Model)
+#                     3GPP TS 23.501 V16.7.0 (System Architecture for 5G System)
+# Service Category: Mission-Critical V2X / Autonomous Vehicle Collective Perception
+# ==============================================================================
+
+slice_profile_id: "NEST-V2X-URLLC-001"
+profile_version: "1.0.0"
+operator_domain: "Mobile Network Operator (MNO) / 6G Infrastructure Provider"
+tenant_category: "Autonomous Transport Operator / Municipal Smart City Fleet"
+
+service_identification:
+  sst: 2                                     # 3GPP Standardized Slice/Service Type: URLLC
+  sd: "000002"                               # Slice Differentiator (Hex): V2X Fleet Priority
+  snssai: "2-000002"                         # S-NSSAI (Single Network Slice Selection Assistance Information)
+  dnn: "v2x.urban.pilot"                     # Data Network Name
+  service_category: "Mission-Critical V2X Collective Perception"
+
+gsma_ng116_attributes:
+  availability:
+    target_pct: 99.999                       # Five-nines operational availability
+    measurement_interval_seconds: 3600       # Hourly evaluation window
+    downtime_threshold_seconds: 0.036        # Max allowable downtime per hour (36 ms)
+
+  latency:
+    mean_e2e_target_ms: 0.70                 # Target operational mean latency
+    max_e2e_allowable_ms: 1.00               # Hard URLLC contractual ceiling
+    percentile_95_ms: 0.85                   # 95th percentile latency guarantee
+    percentile_99_ms: 0.95                   # 99th percentile latency guarantee
+    measurement_point: "UE Application Layer to Edge MEC Application Layer (Round-Trip)"
+
+  throughput:
+    guaranteed_bit_rate_dl_mbps: 25.0        # GBR Downlink per vehicle (raw sensor streams)
+    guaranteed_bit_rate_ul_mbps: 15.0        # GBR Uplink per vehicle (CPM messages)
+    maximum_bit_rate_dl_mbps: 100.0          # MBR Downlink per vehicle
+    maximum_bit_rate_ul_mbps: 50.0           # MBR Uplink per vehicle
+    aggregated_slice_bandwidth_mbps: 2000.0  # Total allocated bandwidth across cluster
+
+  reliability_and_loss:
+    packet_loss_rate_max: 1.0e-6             # Max allowable packet loss in steady state
+    handover_packet_drop_count: 0            # Strict Zero-Loss Handover (3GPP SSC Mode 3 Make-Before-Break)
+    max_allowable_ping_pong_rate: 0.0        # Complete ping-pong loop suppression
+
+  mobility:
+    maximum_speed_kmh: 80.0                  # Urban arterial transit speed
+    handover_success_rate_pct: 99.99         # Minimum seamless handover success rate
+    service_continuity_mode: "SSC_MODE_3"    # 3GPP Session and Service Continuity Mode 3
+
+  density_and_capacity:
+    max_concurrent_connected_ues: 100        # Concurrent autonomous vehicles per square km
+    max_cpm_frequency_hz: 10.0               # ETSI TS 103 324 CPM generation frequency
+    payload_size_kb: 10.0                    # SAE J2735 average message size
+
+coverage_area:
+  polygon_type: "Dense Urban Core"
+  target_locations:
+    - "Tallinn Downtown (Viru Keskus - 6.25 sq km)"
+    - "Kyiv Podil Historical District (19 MEC sites)"
+    - "Lviv City Center (15 MEC sites)"
+
+monitoring_and_telemetry:
+  telemetry_protocol: "O-RAN E2SM-KPM V3.0 / Prometheus OpenMetrics"
+  telemetry_sampling_interval_ms: 100        # Sub-second telemetry ingestion
+  audit_evaluation_period_seconds: 60        # Rolling SLA compliance window
+
+financial_service_credits:
+  tier_1_minor:
+    condition: "SLA compliance between 98.0% and 99.5%"
+    penalty_service_credit_pct: 10.0
+  tier_2_moderate:
+    condition: "SLA compliance between 95.0% and 98.0%"
+    penalty_service_credit_pct: 25.0
+  tier_3_critical:
+    condition: "SLA compliance below 95.0% OR any packet loss during handover"
+    penalty_service_credit_pct: 50.0

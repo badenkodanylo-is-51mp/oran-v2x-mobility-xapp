@@ -1,0 +1,19 @@
+# Helm v3 chart metadata for the O-RAN Near-RT RIC xApp orchestrator.
+apiVersion: v2
+name: oran-6g-orchestrator
+description: Helm chart for O-RAN Near-RT RIC DRL mobility and CNF orchestration xApp
+type: application
+version: 1.4.0
+appVersion: "1.4.0"
+keywords:
+  - o-ran
+  - 6g
+  - near-rt-ric
+  - xapp
+  - multus-cni
+  - v2x
+  - drl
+home: https://github.com/badenkodanylo-is-51mp/oran-v2x-mobility-xapp
+maintainers:
+  - name: Danylo Badenko
+    email: badenko.danylo_is51mp@edu.kpi.ua

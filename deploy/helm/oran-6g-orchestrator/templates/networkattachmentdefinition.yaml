@@ -1,0 +1,24 @@
+# Multus CNI NetworkAttachmentDefinition template for N9 GTP-U inter-MEC tunnels.
+{{- if .Values.multus.enabled }}
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: {{ .Values.multus.networkName }}
+  labels:
+    app.kubernetes.io/name: {{ .Values.xapp.name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: Helm
+spec:
+  config: '{
+    "cniVersion": "0.3.1",
+    "name": "{{ .Values.multus.networkName }}",
+    "type": "{{ .Values.multus.cniType }}",
+    "master": "{{ .Values.multus.masterInterface }}",
+    "mode": "{{ .Values.multus.mode }}",
+    "ipam": {
+      "type": "host-local",
+      "subnet": "{{ .Values.multus.subnet }}",
+      "gateway": "{{ .Values.multus.gateway }}"
+    }
+  }'
+{{- end }}

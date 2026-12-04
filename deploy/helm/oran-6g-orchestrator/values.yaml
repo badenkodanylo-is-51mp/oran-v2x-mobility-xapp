@@ -1,0 +1,81 @@
+# Default Helm values for the O-RAN Near-RT RIC xApp and Multus CNI configuration.
+
+replicaCount: 1
+
+image:
+  repository: registry.6g-core.local/cnf/v2x-cnf-mobility-xapp
+  pullPolicy: IfNotPresent
+  tag: "v1.4.0"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  name: "oran-xapp-sa"
+
+xapp:
+  name: "v2x-cnf-mobility-xapp"
+  ranFunctionId: 1
+  slaThresholdMs: 1.0
+  enableMbb: true
+  cloudNodeId: "CENTRAL_CLOUD"
+  logLevel: "INFO"
+
+multus:
+  enabled: true
+  networkName: "n9-forwarding-net"
+  cniType: "macvlan"
+  masterInterface: "eth1"
+  mode: "bridge"
+  subnet: "192.168.100.0/24"
+  gateway: "192.168.100.1"
+
+# Guaranteed QoS class (requests == limits) with cgroups v2 CFS quota
+resources:
+  limits:
+    cpu: "2000m"
+    memory: "1024Mi"
+  requests:
+    cpu: "2000m"
+    memory: "1024Mi"
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop:
+      - ALL
+    add:
+      - NET_ADMIN
+
+service:
+  type: ClusterIP
+  e2Port: 8080
+  metricsPort: 9090
+
+serviceMonitor:
+  enabled: true
+  namespace: "monitoring"
+  interval: "5s"
+  scrapeTimeout: "3s"
+
+probes:
+  liveness:
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 3
+    failureThreshold: 3
+  readiness:
+    initialDelaySeconds: 3
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 2
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

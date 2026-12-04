@@ -1,0 +1,23 @@
+# Kubernetes Service template exposing xApp HTTP API and Prometheus metrics ports.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.xapp.name }}
+  labels:
+    app.kubernetes.io/name: {{ .Values.xapp.name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - name: e2-rest
+      port: {{ .Values.service.e2Port }}
+      targetPort: 8080
+      protocol: TCP
+    - name: metrics
+      port: {{ .Values.service.metricsPort }}
+      targetPort: 9090
+      protocol: TCP
+  selector:
+    app.kubernetes.io/name: {{ .Values.xapp.name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}

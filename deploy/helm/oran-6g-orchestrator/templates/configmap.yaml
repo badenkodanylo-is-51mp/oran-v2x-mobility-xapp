@@ -1,0 +1,29 @@
+# Kubernetes ConfigMap template for xApp runtime and A1 policy parameters.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.xapp.name }}-config
+  labels:
+    app.kubernetes.io/name: {{ .Values.xapp.name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: Helm
+data:
+  xapp-config.json: |
+    {
+      "xapp_name": "{{ .Values.xapp.name }}",
+      "ran_function_id": {{ .Values.xapp.ranFunctionId }},
+      "sla_latency_threshold_ms": {{ .Values.xapp.slaThresholdMs }},
+      "enable_mbb_migration": {{ .Values.xapp.enableMbb }},
+      "cloud_node_id": "{{ .Values.xapp.cloudNodeId }}",
+      "e2_listen_port": {{ .Values.service.e2Port }},
+      "metrics_port": {{ .Values.service.metricsPort }},
+      "multus_network": "{{ .Values.multus.networkName }}"
+    }
+  n9-routes.json: |
+    {
+      "description": "3GPP TS 23.501 N9 GTP-U Tunnel Forwarding Table for SSC Mode 3",
+      "forwarding_rules": [
+        {"source_prefix": "10.244.1.0/24", "target_prefix": "10.244.2.0/24", "tunnel_type": "GTP-U", "qfi": 1},
+        {"source_prefix": "10.244.2.0/24", "target_prefix": "10.244.3.0/24", "tunnel_type": "GTP-U", "qfi": 1}
+      ]
+    }
