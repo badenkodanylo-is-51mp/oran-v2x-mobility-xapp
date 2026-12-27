@@ -8,7 +8,7 @@ COPY src/ ./src/
 COPY config/ ./config/
 COPY scripts/ ./scripts/
 
-RUN useradd --create-home --shell /bin/bash xappuser
+RUN useradd --create-home --shell /bin/bash xappuser && mkdir -p /app/reports && chown -R xappuser:xappuser /app
 USER xappuser
 
 EXPOSE 8080
